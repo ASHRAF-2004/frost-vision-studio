@@ -6,6 +6,7 @@
 AppId={{D499CC05-DC65-4E35-AF78-C57740A52147}
 AppName={#AppName}
 AppVersion={#AppVersion}
+VersionInfoVersion={#AppVersion}
 AppPublisher=Ashraf Ali Hussain Al-Saloul
 AppPublisherURL=https://github.com/ASHRAF-2004/frost-vision-studio
 AppSupportURL=https://github.com/ASHRAF-2004/frost-vision-studio/issues
