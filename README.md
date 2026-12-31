@@ -15,13 +15,13 @@
 
 Frost Vision Studio is an independent desktop editor and direct USB renderer for the **480 × 480 Invasion Frost Vision AIO screen**. Build a display from local images, animation, video, and hardware overlays without installing or running the original screen application.
 
-**Version 0.2.1 is a prerelease.** Windows x64 and Linux x64 are the current targets. The USB implementation is scoped to controller **`345f:9132` / `VMAXD05`**; other AIO screens, other resolutions, and macOS are future work.
+**Version 0.3.0 is a prerelease.** Windows x64 and Linux x64 are the current targets. The USB implementation is scoped to controller **`345f:9132` / `VMAXD05`**; other AIO screens, other resolutions, and macOS are future work.
 
 ![Frost Vision Studio editor on Windows](assets/screenshot.png)
 
 ## Install
 
-Open [GitHub Releases](https://github.com/ASHRAF-2004/frost-vision-studio/releases) and choose the 0.2.1 prerelease:
+Open [GitHub Releases](https://github.com/ASHRAF-2004/frost-vision-studio/releases) and choose the 0.3.0 prerelease:
 
 | Platform | Package | Start here |
 |---|---|---|
@@ -33,7 +33,7 @@ Read the [installation guide](docs/INSTALLATION.md) for exact steps, source setu
 
 ## Make the screen yours
 
-- Compose a live 480 × 480 preview with image, animated GIF, or looping video backgrounds.
+- Compose a live 480 × 480 preview with image, animated GIF, or looping video backgrounds. Drop a file on the window or press `Ctrl+O`.
 - Place and style text overlays for available system metrics and the clock.
 - Rotate or flip backgrounds and adjust overlay position, font, size, color, opacity, prefix, and rotation.
 - Preview a composition before connecting to the physical screen.
