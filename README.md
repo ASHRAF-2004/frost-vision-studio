@@ -1,15 +1,16 @@
 <p align="center">
-  <img src="aio-screen-manager.svg" width="112" height="112" alt="Frost Vision Studio logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/lockup-dark.svg">
+    <img src="assets/brand/lockup-light.svg" width="480" alt="Frost Vision Studio">
+  </picture>
 </p>
-
-<h1 align="center">Frost Vision Studio</h1>
 
 <p align="center">Your media. Your metrics. Your AIO display.</p>
 
 <p align="center">
-  <a href="https://github.com/ASHRAF-2004/frost-vision-studio/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/ASHRAF-2004/frost-vision-studio?include_prereleases&amp;color=159caa"></a>
-  <img alt="Platforms: Windows and Linux" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-159caa">
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-159caa"></a>
+  <a href="https://github.com/ASHRAF-2004/frost-vision-studio/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/ASHRAF-2004/frost-vision-studio?include_prereleases&amp;color=189bd8"></a>
+  <img alt="Platforms: Windows and Linux" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-189bd8">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-189bd8"></a>
 </p>
 
 Frost Vision Studio is an independent desktop editor and direct USB renderer for the **480 × 480 Invasion Frost Vision AIO screen**. Build a display from local images, animation, video, and hardware overlays without installing or running the original screen application.
@@ -74,7 +75,7 @@ The [architecture map](docs/ARCHITECTURE.md) explains the selected layers and de
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the development environment, [testing](docs/TESTING.md) for fast and sustained verification lanes, and the [changelog](CHANGELOG.md) for version history. Build and release instructions are in the [installation guide](docs/INSTALLATION.md#build-from-source).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development environment, [testing](docs/TESTING.md) for fast and sustained verification lanes, and the [changelog](CHANGELOG.md) for version history. Logo files and colours are in the [brand kit](assets/brand/README.md). Build and release instructions are in the [installation guide](docs/INSTALLATION.md#build-from-source).
 
 ## Contributing
 

@@ -15,7 +15,7 @@ import threading
 import time
 import uuid
 
-from PySide6.QtCore import QRectF, Qt, QTimer, Signal
+from PySide6.QtCore import QRectF, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QImage, QPainter, QPen
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QColorDialog, QComboBox, QDialog, QDialogButtonBox,
@@ -404,7 +404,7 @@ class Manager(QMainWindow):
         self._external_deadline = 0
         self._color = QColor("#ffffff")
         self.setWindowTitle("Frost Vision Studio")
-        self.setWindowIcon(QIcon(str(resource_path("aio-screen-manager.svg"))))
+        self.setWindowIcon(QIcon(str(resource_path("assets/icon.ico"))))
         self.resize(1100, 850)
         self.setMinimumSize(800, 620)
         self.setStyleSheet(STYLE)
@@ -415,7 +415,7 @@ class Manager(QMainWindow):
         self.setCentralWidget(root)
         heading = QHBoxLayout()
         icon = QLabel()
-        icon.setPixmap(self.windowIcon().pixmap(54, 54))
+        icon.setPixmap(QIcon(str(resource_path("assets/brand/mark.svg"))).pixmap(54, 54))
         heading.addWidget(icon)
         names = QVBoxLayout()
         title = QLabel("Frost Vision Studio")
@@ -816,11 +816,15 @@ class Manager(QMainWindow):
     def show_about(self):
         dialog = QDialog(self)
         dialog.setWindowTitle("About Frost Vision Studio")
-        dialog.resize(620, 460)
+        dialog.resize(620, 540)
         layout = QVBoxLayout(dialog)
+        logo = QLabel()
+        logo.setPixmap(QIcon(str(resource_path("assets/brand/lockup-dark.svg"))).pixmap(QSize(303, 96)))
+        logo.setAccessibleName("Frost Vision Studio")
+        layout.addWidget(logo)
         text = QTextBrowser()
         text.setOpenExternalLinks(True)
-        text.setHtml(f"<h2>Frost Vision Studio {__version__}</h2>"
+        text.setHtml(f"<h3>Version {__version__}</h3>"
                      "<p>An independent editor and direct USB display renderer for the Invasion Frost Vision 480 × 480 AIO screen.</p>"
                      "<p>Created by Ashraf Ali Hussain Al-Saloul.</p><p>Python · Qt for Python · Pillow · PyAV · PyUSB · HIDAPI</p>"
                      "<p><a href='https://github.com/ASHRAF-2004/frost-vision-studio'>Source, documentation and releases</a></p>"

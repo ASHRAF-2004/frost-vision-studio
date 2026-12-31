@@ -72,7 +72,7 @@ def main() -> None:
         raise SystemExit("Release packaging currently supports Windows and Linux only.")
     if platform.machine().lower() not in {"amd64", "x86_64"}:
         raise SystemExit("This release is qualified for x64 only.")
-    # Rasterize the established vector identity; no new/generated brand mark.
+    # Rasterize the vector brand marks in assets/brand.
     subprocess.run([sys.executable, "scripts/make_icons.py"], check=True)
     command = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
                "--onedir", "--name", APP, "--collect-all", "libusb_package",
@@ -82,7 +82,8 @@ def main() -> None:
                "--exclude-module", "PySide6.QtQml",
                "--exclude-module", "PySide6.QtQuick",
                "--exclude-module", "PySide6.QtPdf",
-               "--add-data", "aio-screen-manager.svg:.",
+               "--add-data", "assets/brand:assets/brand",
+               "--add-data", "assets/icon.ico:assets",
                "--add-data", "docs/TERMS.md:docs",
                "--add-data", "docs/PRIVACY.md:docs",
                "--add-data", "LICENSE:.",
