@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Frost Vision Studio">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14283d"/><stop offset="1" stop-color="#050b12"/></linearGradient>
+    <linearGradient id="ice" x1="50" y1="50" x2="206" y2="206" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22e0c2"/><stop offset="1" stop-color="#189bd8"/></linearGradient>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="url(#tile)"/>
+  <path d="M75.1 195.8A86 86 0 1 1 180.9 195.8" fill="none" stroke="url(#ice)" stroke-width="24" stroke-linecap="round"/>
+  <path d="M128 128L128 86M128 128L164.4 107M128 128L164.4 149M128 128L128 170M128 128L91.6 149M128 128L91.6 107" fill="none" stroke="#f2fbff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="214" r="15" fill="#22e0c2"/>
+</svg>

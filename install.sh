@@ -18,7 +18,7 @@ mkdir -p "$APP_DIR" "$APPLICATIONS_DIR"
 for name in frostvision docs assets; do
     cp -R "$SOURCE_DIR/$name" "$APP_DIR/"
 done
-for name in aio_screen_manager.py aio-screen-manager.svg requirements.txt LICENSE THIRD_PARTY_NOTICES.md 99-invasion-frost-vision.rules install-usb-access.sh; do
+for name in aio_screen_manager.py requirements.txt LICENSE THIRD_PARTY_NOTICES.md 99-invasion-frost-vision.rules install-usb-access.sh; do
     cp "$SOURCE_DIR/$name" "$APP_DIR/$name"
 done
 python3 -m venv "$APP_DIR/.venv"
@@ -37,7 +37,7 @@ def quote(value):
     '[Desktop Entry]\nVersion=1.0\nType=Application\nName=Frost Vision Studio\n'
     + 'Comment=Compose media and metrics for the Frost Vision USB display\n'
     + 'Exec=' + quote(app / '.venv/bin/python') + ' ' + quote(app / 'aio_screen_manager.py') + '\n'
-    + 'Icon=' + str(app / 'aio-screen-manager.svg') + '\nTerminal=false\nCategories=Settings;Utility;\n',
+    + 'Icon=' + str(app / 'assets/brand/mark.svg') + '\nTerminal=false\nCategories=Settings;Utility;\n',
     encoding='utf-8')
 from frostvision.core import load_settings
 from frostvision.platform_support import migrate_legacy_autostart
