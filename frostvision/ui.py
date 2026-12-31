@@ -32,6 +32,10 @@ from .transport import VmaxUsbDisplay, detect_display
 
 LOG = logging.getLogger(__name__)
 ANIMATION_FPS = 10
+MEDIA_SUFFIXES = {
+    "image": (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".tif", ".tiff"),
+    "video": (".mp4", ".mkv", ".mov", ".avi", ".webm", ".m4v"),
+}
 RENDERER_STATUS = CONFIG_DIR / "renderer-status.json"
 RENDERER_CONTROL = CONFIG_DIR / "renderer-control.json"
 
@@ -67,6 +71,16 @@ def external_renderer_status(own_token=None):
 
 def resource_path(name):
     return Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent)) / name
+
+
+def dropped_media(mime):
+    """Return (kind, path) for exactly one supported local file, else None."""
+    urls = mime.urls()
+    path = Path(urls[0].toLocalFile()) if len(urls) == 1 and urls[0].isLocalFile() else None
+    if path is None or not path.is_file():
+        return None
+    return next(((kind, str(path)) for kind, suffixes in MEDIA_SUFFIXES.items()
+                 if path.suffix.lower() in suffixes), None)
 
 
 def preview_boxes(settings, metrics):
@@ -387,6 +401,16 @@ QPushButton:disabled { color: #78909f; border-color: #263b49; }
 QPushButton#primary { background: #22e0c2; border-color: #22e0c2; color: #061b24; font-weight: 700; }
 QPushButton#primary:hover { background: #6beed8; }
 QCheckBox { spacing: 8px; font-weight: 400; }
+QSplitter::handle { background: transparent; }
+QScrollBar { background: transparent; border: 0; }
+QScrollBar:vertical { width: 12px; }
+QScrollBar:horizontal { height: 12px; }
+QScrollBar::handle { background: #36576a; border-radius: 4px; margin: 2px; }
+QScrollBar::handle:vertical { min-height: 32px; }
+QScrollBar::handle:horizontal { min-width: 32px; }
+QScrollBar::handle:hover { background: #4b7389; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
 QToolTip { color: #e5f1f7; background: #173145; border: 1px solid #36576a; }
 """
 
@@ -405,6 +429,7 @@ class Manager(QMainWindow):
         self._color = QColor("#ffffff")
         self.setWindowTitle("Frost Vision Studio")
         self.setWindowIcon(QIcon(str(resource_path("assets/icon.ico"))))
+        self.setAcceptDrops(True)
         self.resize(1100, 850)
         self.setMinimumSize(800, 620)
         self.setStyleSheet(STYLE)
@@ -427,6 +452,8 @@ class Manager(QMainWindow):
         names.addWidget(subtitle)
         heading.addLayout(names, 1)
         about = QPushButton("About")
+        about.setShortcut("F1")
+        about.setToolTip("Version, licenses and privacy (F1)")
         about.clicked.connect(self.show_about)
         heading.addWidget(about)
         root_layout.addLayout(heading)
@@ -517,8 +544,10 @@ class Manager(QMainWindow):
         self.media_label.setWordWrap(True)
         box.addWidget(self.media_label)
         row = QHBoxLayout()
-        for label, kind in (("Image / GIF…", "image"), ("Video…", "video")):
+        for label, kind, keys in (("Image / GIF…", "image", "Ctrl+O"), ("Video…", "video", "Ctrl+Shift+O")):
             button = QPushButton(label)
+            button.setShortcut(keys)
+            button.setToolTip(f"Choose a file ({keys}), or drop one on this window")
             button.clicked.connect(lambda _checked=False, kind=kind: self.choose_media(kind))
             row.addWidget(button)
         clear = QPushButton("Clear")
@@ -719,17 +748,29 @@ class Manager(QMainWindow):
             self.stop_button.setEnabled(state.running)
 
     def choose_media(self, kind):
-        filters = "Images and animated GIFs (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tif *.tiff);;All files (*)" if kind == "image" else "Videos (*.mp4 *.mkv *.mov *.avi *.webm *.m4v);;All files (*)"
-        path, _ = QFileDialog.getOpenFileName(self, "Choose a background", "", filters)
+        label = "Images and animated GIFs" if kind == "image" else "Videos"
+        patterns = " ".join("*" + suffix for suffix in MEDIA_SUFFIXES[kind])
+        path, _ = QFileDialog.getOpenFileName(self, "Choose a background", "", f"{label} ({patterns});;All files (*)")
         if path:
-            self.settings.update(media_type=kind, media_path=path)
-            self.media_label.setText(self.media_name())
-            self.commit_changes()
+            self.set_media(kind, path)
 
-    def clear_media(self):
-        self.settings.update(media_type="none", media_path="")
+    def set_media(self, kind, path):
+        self.settings.update(media_type=kind, media_path=path)
         self.media_label.setText(self.media_name())
         self.commit_changes()
+
+    def dragEnterEvent(self, event):
+        if not self._closing and dropped_media(event.mimeData()):
+            event.acceptProposedAction()
+
+    def dropEvent(self, event):
+        media = None if self._closing else dropped_media(event.mimeData())
+        if media:
+            self.set_media(*media)
+            event.acceptProposedAction()
+
+    def clear_media(self):
+        self.set_media("none", "")
 
     def toggle_autostart(self, enabled):
         try:
