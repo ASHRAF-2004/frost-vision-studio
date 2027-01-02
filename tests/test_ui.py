@@ -1,13 +1,16 @@
 """No physical screen is opened by these lifecycle and bounded-pipeline tests."""
 import copy
 import os
+from pathlib import Path
 import time
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PIL import Image
 import pytest
-from PySide6.QtWidgets import QApplication
+from PySide6.QtCore import QMimeData, QPointF, Qt, QUrl
+from PySide6.QtGui import QDropEvent
+from PySide6.QtWidgets import QApplication, QPushButton
 
 from frostvision import ui
 from frostvision.core import load_settings
@@ -274,3 +277,40 @@ def test_editor_controls_commit_opacity_position_and_close_cleanly(settings, mon
         assert window.worker.shutdown(3)
         window.close()
     assert saved
+
+
+def test_dropped_file_becomes_background_and_other_drops_are_ignored(settings, monkeypatch, tmp_path):
+    app = QApplication.instance() or QApplication([])
+    monkeypatch.setattr(ui, "save_settings", lambda _value: None)
+    image, video, notes = (tmp_path / name for name in ("Frost.PNG", "loop.mp4", "notes.txt"))
+    Image.new("RGB", (8, 8)).save(image)
+    video.touch()
+    notes.touch()
+    window = ui.Manager(settings=settings)
+
+    def drop(*urls):
+        mime = QMimeData()
+        mime.setUrls(urls)
+        event = QDropEvent(QPointF(5, 5), Qt.DropAction.CopyAction, mime,
+                           Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+        event.ignore()
+        window.dropEvent(event)
+        return event.isAccepted()
+
+    try:
+        local = QUrl.fromLocalFile
+        assert drop(local(str(image)))
+        assert (window.settings["media_type"], Path(window.settings["media_path"])) == ("image", image)
+        for rejected in ([local(str(notes))], [local(str(image)), local(str(video))],
+                         [local(str(tmp_path / "missing.png"))], [local(str(tmp_path))],
+                         [QUrl("https://example.com/a.png")], []):
+            assert not drop(*rejected)
+        assert Path(window.settings["media_path"]) == image
+        assert drop(local(str(video)))
+        assert window.settings["media_type"] == "video"
+        shortcuts = {button.shortcut().toString() for button in window.findChildren(QPushButton)}
+        assert {"Ctrl+O", "Ctrl+Shift+O", "F1"} <= shortcuts
+    finally:
+        assert window.worker.shutdown(3)
+        window.close()
+        app.processEvents()

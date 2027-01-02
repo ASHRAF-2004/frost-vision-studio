@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.2.2"
+VERSION = "0.3.1"
 APP = "FrostVisionStudio"
 
 
@@ -39,6 +39,30 @@ def trim_unused_qt_plugins(output: Path) -> None:
             if not target.is_relative_to(base):
                 raise ValueError("Refusing to remove a Qt artifact outside the build")
             path.unlink()
+
+
+def verify_windows_exe(path: Path) -> None:
+    """Stop the build if the finished executable lost a required resource."""
+    import pefile  # installed with PyInstaller on Windows
+    kinds = pefile.RESOURCE_TYPE
+    with pefile.PE(str(path)) as pe:
+        found = {}
+        for kind in pe.DIRECTORY_ENTRY_RESOURCE.entries:
+            leaf = kind.directory.entries[0].directory.entries[0].data.struct
+            found[kind.id] = pe.get_data(leaf.OffsetToData, leaf.Size)
+        gui = pe.OPTIONAL_HEADER.Subsystem == pefile.SUBSYSTEM_TYPE["IMAGE_SUBSYSTEM_WINDOWS_GUI"]
+    manifest = found.get(kinds["RT_MANIFEST"], b"").decode("utf-8")
+    checks = {
+        "no console window": gui,
+        "icon": kinds["RT_GROUP_ICON"] in found,
+        f"version {VERSION}": VERSION.encode("utf-16-le") in found.get(kinds["RT_VERSION"], b""),
+        "DPI awareness": "PerMonitorV2" in manifest,
+        "UTF-8 code page": "UTF-8</" in manifest,
+        "common controls v6": "Microsoft.Windows.Common-Controls" in manifest,
+    }
+    missing = [name for name, present in checks.items() if not present]
+    if missing:
+        raise SystemExit(f"{path.name} is missing: {', '.join(missing)}")
 
 
 def copy_licenses(destination: Path) -> None:
@@ -72,7 +96,7 @@ def main() -> None:
         raise SystemExit("Release packaging currently supports Windows and Linux only.")
     if platform.machine().lower() not in {"amd64", "x86_64"}:
         raise SystemExit("This release is qualified for x64 only.")
-    # Rasterize the established vector identity; no new/generated brand mark.
+    # Rasterize the vector brand marks in assets/brand.
     subprocess.run([sys.executable, "scripts/make_icons.py"], check=True)
     if sys.platform == "win32":
         subprocess.run([sys.executable, "scripts/build_sensors.py"], check=True)
@@ -84,19 +108,23 @@ def main() -> None:
                "--exclude-module", "PySide6.QtQml",
                "--exclude-module", "PySide6.QtQuick",
                "--exclude-module", "PySide6.QtPdf",
-               "--add-data", "aio-screen-manager.svg:.",
+               "--add-data", "assets/brand:assets/brand",
+               "--add-data", "assets/icon.ico:assets",
                "--add-data", "docs/TERMS.md:docs",
                "--add-data", "docs/PRIVACY.md:docs",
                "--add-data", "LICENSE:.",
                "--add-data", "THIRD_PARTY_NOTICES.md:."]
     if sys.platform == "win32":
         command += ["--windowed", "--icon", "assets/icon.ico",
+                    "--manifest", "packaging/app.manifest",
                     "--version-file", "packaging/version-info.txt",
                     "--add-data", "build/sensor-helper:sensor-helper"]
     command.append("aio_screen_manager.py")
     subprocess.run(command, check=True)
     output = ROOT / "dist" / APP
     trim_unused_qt_plugins(output)
+    if sys.platform == "win32":
+        verify_windows_exe(output / f"{APP}.exe")
     copy_licenses(output / "licenses")
     for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
         shutil.copy2(ROOT / name, output / name)

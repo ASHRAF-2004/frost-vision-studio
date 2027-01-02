@@ -1,9 +1,8 @@
 """Retain native dependency sources, upstream patches, and release provenance.
 
-Run from an authenticated gh environment if the upstream deps-artifact fallback
-is needed. Locally use gh auth login; in CI set GH_TOKEN with access to public
-Actions artifacts. Recipe checksums remain mandatory. If the upstream artifact
-expires, obtain these verified archives from this app release's source asset.
+Run from an authenticated gh environment: archives whose origin is unavailable or
+repacked come from the source bundle of an earlier release of this app. Locally
+use gh auth login; in CI set GH_TOKEN. Recipe checksums remain mandatory.
 """
 import ast
 from concurrent.futures import ThreadPoolExecutor
@@ -18,9 +17,11 @@ import tarfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.2.2"
+VERSION = "0.3.1"
 PYAV_RECIPE_REF = "bac889417e26be29615cb6a3f38318151fed55cd"
 PYAV_RECIPE_URL = f"https://raw.githubusercontent.com/PyAV-Org/pyav-ffmpeg/{PYAV_RECIPE_REF}/scripts/pkg.py"
+# This release's source bundle keeps the exact archives the recipe checks.
+RETAINED_RELEASE = "v0.2.1"
 SOURCES = {
     "qtbase-6.12.0.tar.gz": "https://github.com/qt/qtbase/archive/refs/tags/v6.12.0.tar.gz",
     "qtsvg-6.12.0.tar.gz": "https://github.com/qt/qtsvg/archive/refs/tags/v6.12.0.tar.gz",
@@ -77,22 +78,25 @@ def main():
     artifact_ready = False
 
     def original_recipe_archive(name, spec, target):
-        # GitHub-generated tag archives can be repacked. The original release
-        # build's deps artifact preserves the bytes checked by its build recipe.
+        # GitHub-generated tag archives can be repacked, and origins can vanish.
         nonlocal artifact_ready
         with artifact_guard:
             if not artifact_ready:
-                subprocess.run(["gh", "run", "download", "35461333227", "--repo",
-                                "PyAV-Org/pyav-ffmpeg", "--name", "deps", "--dir",
+                subprocess.run(["gh", "release", "download", RETAINED_RELEASE, "--repo",
+                                "ASHRAF-2004/frost-vision-studio", "--pattern",
+                                "*third-party-sources.tar.gz", "--dir",
                                 artifact_cache.name], check=True)
+                bundle = next(Path(artifact_cache.name).glob("*.tar.gz"))
+                with tarfile.open(bundle) as package:
+                    package.extractall(artifact_cache.name, filter="data")
                 artifact_ready = True
-            source = Path(artifact_cache.name) / name
+            source = Path(artifact_cache.name) / "release-sources" / name
             with source.open("rb") as stream:
                 digest = hashlib.file_digest(stream, "sha256").hexdigest()
             if digest != spec["expected_sha256"]:
                 raise ValueError(f"Original source artifact checksum mismatch: {name}")
             shutil.copy2(source, target)
-        return "https://github.com/PyAV-Org/pyav-ffmpeg/actions/runs/35461333227/artifacts/10589534776"
+        return f"https://github.com/ASHRAF-2004/frost-vision-studio/releases/tag/{RETAINED_RELEASE}"
 
     def fetch(item):
         name, spec = item
@@ -125,9 +129,9 @@ def main():
         artifact_cache.cleanup()
     (directory / "SOURCES.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     (directory / "README.txt").write_text(
-        "Native component sources for Frost Vision Studio 0.2.2.\n"
+        "Native component sources for Frost Vision Studio 0.3.1.\n"
         "Includes GPL/LGPL codec sources and upstream build recipes/patches.\n"
-        "Application source: https://github.com/ASHRAF-2004/frost-vision-studio/tree/v0.2.2\n"
+        "Application source: https://github.com/ASHRAF-2004/frost-vision-studio/tree/v0.3.1\n"
         "SOURCES.json records their original URLs and SHA-256 digests.\n"
         "Each source archive includes its upstream licenses and build documentation.\n"
         "PyAV FFmpeg recipe release: 9.0.2-1, commit " + PYAV_RECIPE_REF + ".\n"
@@ -135,10 +139,9 @@ def main():
         "The codecs retain their GPL terms; the FFmpeg runtime license string alone is insufficient.\n"
         "The recipe archive contains the exact build scripts and patches used upstream.\n"
         "scripts/pkg.py lists source versions/checksums for codecs and Linux GnuTLS dependencies.\n"
-        "If an origin archive was unavailable/repacked, acquired_from records the upstream deps artifact.\n"
+        "If an origin archive was unavailable/repacked, acquired_from names the earlier app release.\n"
         "Those original cached archives are checked against the recipe's expected SHA-256.\n"
-        "Upstream artifact fallback needs authenticated gh (GH_TOKEN in CI).\n"
-        "If the upstream artifact expires, retain/reuse this release's verified source archives.\n"
+        "That fallback needs authenticated gh (GH_TOKEN in CI).\n"
         "Windows runtime versions were identified in official build job 105945672070:\n"
         "https://github.com/PyAV-Org/pyav-ffmpeg/actions/runs/35461333227\n"
         "MSYS2 .src.tar.zst packages contain source, PKGBUILD and packaging patches.\n"

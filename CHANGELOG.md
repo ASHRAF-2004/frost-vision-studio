@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.2 — 2026-10-29 (preview)
+## 0.3.1 — 2027-01-02 (preview)
 
 - Address [#1](https://github.com/ASHRAF-2004/frost-vision-studio/issues/1): read
   AMD GPU temperature, utilization and fan RPM through the existing Windows driver.
@@ -11,6 +11,18 @@
   sensor setup separately from motherboard fan/pump control.
 - Remove a cross-thread equality race in the frame-cap verification test while
   preserving its rate and bounded-storage checks.
+
+## 0.3.0 — 2026-12-31 (preview)
+
+- Fix the app icon, which shipped with empty boxes instead of its lettering, and
+  add a brand kit in `assets/brand` with a mark, small-size mark, wordmark
+  lockups and colour tokens ([#2](https://github.com/ASHRAF-2004/frost-vision-studio/issues/2)).
+- Declare per-monitor DPI awareness and the UTF-8 code page in the Windows
+  executable, give the installer a file version, and stop the build when a
+  required resource is missing ([#3](https://github.com/ASHRAF-2004/frost-vision-studio/issues/3)).
+- Drop an image, GIF or video on the editor to use it as the background. Add
+  `Ctrl+O`, `Ctrl+Shift+O` and `F1` shortcuts and a themed scroll bar
+  ([#4](https://github.com/ASHRAF-2004/frost-vision-studio/issues/4)).
 
 ## 0.2.1 — 2026-10-29 (preview)
 
