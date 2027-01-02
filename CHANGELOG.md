@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.2 — 2026-10-29 (preview)
+
+- Address [#1](https://github.com/ASHRAF-2004/frost-vision-studio/issues/1): read
+  AMD GPU temperature, utilization and fan RPM through the existing Windows driver.
+- Add an optional CPU-only LibreHardwareMonitor companion with a one-second
+  cadence, bounded output, stale-reading checks and explicit shutdown. CPU
+  monitoring requires separately approved signed PawnIO installation and access.
+- Include sensor-provider status in connection diagnostics and document Windows
+  sensor setup separately from motherboard fan/pump control.
+- Remove a cross-thread equality race in the frame-cap verification test while
+  preserving its rate and bounded-storage checks.
+
 ## 0.2.1 — 2026-10-29 (preview)
 
 - Remove unused Qt PDF, virtual keyboard and QML/Quick components from Windows

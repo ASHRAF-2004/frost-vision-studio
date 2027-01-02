@@ -33,7 +33,11 @@ def main(argv=None):
         parser.error("--smoke-test cannot be combined with --render or --panel")
     if args.diagnose:
         from .transport import detect_display
-        _write_result({"app_version": __version__, **detect_display()}, args.output)
+        from .core import sensor_diagnostics, close_metrics
+        try:
+            _write_result({"app_version": __version__, **detect_display(), "sensors": sensor_diagnostics()}, args.output)
+        finally:
+            close_metrics()
         return 0
 
     from .platform_support import CONFIG_DIR
@@ -69,6 +73,8 @@ def main(argv=None):
                 time.sleep(0.2)
         finally:
             worker.shutdown(10)
+            from .core import close_metrics
+            close_metrics()
         return 0
 
     from PySide6.QtCore import QTimer
@@ -90,6 +96,8 @@ def main(argv=None):
         QTimer.singleShot(12000, app.quit)
     result = app.exec()
     clean = window.worker.shutdown(10)
+    from .core import close_metrics
+    close_metrics()
     if args.smoke_test:
         smoke["clean_shutdown"] = clean
         _write_result({"smoke_test": smoke, "usb_writes": False}, args.output)

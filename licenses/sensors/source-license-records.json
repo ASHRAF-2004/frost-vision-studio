@@ -1,0 +1,42 @@
+[
+  {
+    "component": "BlackSharp.Core",
+    "repository": "Blacktempel/BlackSharp",
+    "source_ref": "c70b735c6cec123ee8a046ac4a0bc6c606f52cf0",
+    "license_url": "https://github.com/Blacktempel/BlackSharp/blob/c70b735c6cec123ee8a046ac4a0bc6c606f52cf0/LICENSE",
+    "license_spdx": "MPL-2.0",
+    "license_file": "licenses\\sensors\\BlackSharp.Core-LICENSE.txt"
+  },
+  {
+    "component": "DiskInfoToolkit",
+    "repository": "Blacktempel/DiskInfoToolkit",
+    "source_ref": "25319eae5781e75bcf141e844ceab2afe94d40ea",
+    "license_url": "https://github.com/Blacktempel/DiskInfoToolkit/blob/25319eae5781e75bcf141e844ceab2afe94d40ea/LICENSE",
+    "license_spdx": "MPL-2.0",
+    "license_file": "licenses\\sensors\\DiskInfoToolkit-LICENSE.txt"
+  },
+  {
+    "component": "RAMSPDToolkit-NDD",
+    "repository": "Blacktempel/RAMSPDToolkit",
+    "source_ref": "3b47b960e0830fef344624ad5e389675d5f0a1ce",
+    "license_url": "https://github.com/Blacktempel/RAMSPDToolkit/blob/3b47b960e0830fef344624ad5e389675d5f0a1ce/LICENSE",
+    "license_spdx": "MPL-2.0",
+    "license_file": "licenses\\sensors\\RAMSPDToolkit-NDD-LICENSE.txt"
+  },
+  {
+    "component": "Microsoft-Maintenance-Packages",
+    "repository": "dotnet/maintenance-packages",
+    "source_ref": "f62ca0009b038cab4725a720f386623a969d73ad",
+    "license_url": "https://github.com/dotnet/maintenance-packages/blob/f62ca0009b038cab4725a720f386623a969d73ad/LICENSE",
+    "license_spdx": "MIT",
+    "license_file": "licenses\\sensors\\Microsoft-Maintenance-Packages-LICENSE.txt"
+  },
+  {
+    "component": "PawnIO.Modules",
+    "repository": "namazso/PawnIO.Modules",
+    "source_ref": "0.2.2",
+    "license_url": "https://github.com/namazso/PawnIO.Modules/blob/0.2.2/COPYING",
+    "license_spdx": "LGPL-2.1",
+    "license_file": "licenses\\sensors\\PawnIO.Modules-LICENSE.txt"
+  }
+]

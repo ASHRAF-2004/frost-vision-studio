@@ -193,10 +193,18 @@ _metric_deadline = 0.0
 _metrics = {}
 
 
+def _windows_metrics():
+    """Read user-space GPU telemetry and the optional CPU-only companion."""
+    from . import windows_gpu, windows_cpu
+    return {**windows_gpu.get_metrics(), **windows_cpu.get_metrics()}
+
+
 def _sensor_snapshot():
     import psutil
     values = {"cpu_temp": None, "gpu_temp": None, "cpu_usage": psutil.cpu_percent(interval=None), "gpu_usage": None}
-    if hasattr(psutil, "sensors_temperatures"):
+    if IS_WINDOWS:
+        values.update(_windows_metrics())
+    if not IS_WINDOWS and hasattr(psutil, "sensors_temperatures"):
         try:
             sensors = psutil.sensors_temperatures()
             cpu = [(0 if chip == "k10temp" and item.label == "Tctl" else 1, item.current)
@@ -216,6 +224,31 @@ def _sensor_snapshot():
                 pass
         values["gpu_usage"] = max(busy) if busy else None
     return values
+
+
+def sensor_diagnostics(wait_seconds=2):
+    result = {"metrics": metrics_snapshot(), "sampling_interval_seconds": 1}
+    if IS_WINDOWS:
+        from . import windows_cpu, windows_gpu
+        deadline = time.monotonic() + max(0, min(5, wait_seconds))
+        while windows_cpu.diagnostics()["status"] == "starting" and time.monotonic() < deadline:
+            time.sleep(0.05)
+            result["metrics"].update(windows_cpu.get_metrics())
+        result["cpu"] = windows_cpu.diagnostics()
+        result["gpu"] = {"provider": "AMD ADL2 (existing display driver)",
+                         "adapter": windows_gpu._provider.adapter_name,
+                         "error": windows_gpu._provider.last_error,
+                         "fan_control": False}
+    else:
+        result["provider"] = "psutil / Linux hwmon"
+    return result
+
+
+def close_metrics():
+    if IS_WINDOWS:
+        from . import windows_gpu, windows_cpu
+        windows_cpu.close()
+        windows_gpu.close()
 
 
 def metrics_snapshot():

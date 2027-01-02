@@ -18,7 +18,7 @@ import tarfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 PYAV_RECIPE_REF = "bac889417e26be29615cb6a3f38318151fed55cd"
 PYAV_RECIPE_URL = f"https://raw.githubusercontent.com/PyAV-Org/pyav-ffmpeg/{PYAV_RECIPE_REF}/scripts/pkg.py"
 SOURCES = {
@@ -30,6 +30,11 @@ SOURCES = {
     "libusb-1.0.30.tar.gz": "https://github.com/libusb/libusb/archive/refs/tags/v1.0.30.tar.gz",
     "pyav-19.0.2.tar.gz": "https://github.com/PyAV-Org/PyAV/archive/refs/tags/v19.0.2.tar.gz",
     "pyav-ffmpeg-9.0.2-1-recipes.tar.gz": f"https://github.com/PyAV-Org/pyav-ffmpeg/archive/{PYAV_RECIPE_REF}.tar.gz",
+    "librehardwaremonitor-0.9.6-sources.tar.gz": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/archive/3d331e3370efb858411f19511373eff65a218701.tar.gz",
+    "pawnio-modules-0.2.2-sources.tar.gz": "https://github.com/namazso/PawnIO.Modules/archive/refs/tags/0.2.2.tar.gz",
+    "blacksharp-1.0.7-sources.tar.gz": "https://github.com/Blacktempel/BlackSharp/archive/c70b735c6cec123ee8a046ac4a0bc6c606f52cf0.tar.gz",
+    "diskinfotoolkit-1.1.2-sources.tar.gz": "https://github.com/Blacktempel/DiskInfoToolkit/archive/25319eae5781e75bcf141e844ceab2afe94d40ea.tar.gz",
+    "ramspdtoolkit-ndd-1.4.2-sources.tar.gz": "https://github.com/Blacktempel/RAMSPDToolkit/archive/3b47b960e0830fef344624ad5e389675d5f0a1ce.tar.gz",
 }
 # These versions come from the release's Windows x64 build log, not from
 # current rolling MSYS2 packages. Source packages include packaging patches.
@@ -120,9 +125,9 @@ def main():
         artifact_cache.cleanup()
     (directory / "SOURCES.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     (directory / "README.txt").write_text(
-        "Native component sources for Frost Vision Studio 0.2.1.\n"
+        "Native component sources for Frost Vision Studio 0.2.2.\n"
         "Includes GPL/LGPL codec sources and upstream build recipes/patches.\n"
-        "Application source: https://github.com/ASHRAF-2004/frost-vision-studio/tree/v0.2.1\n"
+        "Application source: https://github.com/ASHRAF-2004/frost-vision-studio/tree/v0.2.2\n"
         "SOURCES.json records their original URLs and SHA-256 digests.\n"
         "Each source archive includes its upstream licenses and build documentation.\n"
         "PyAV FFmpeg recipe release: 9.0.2-1, commit " + PYAV_RECIPE_REF + ".\n"

@@ -781,7 +781,8 @@ class Manager(QMainWindow):
 
         def probe():
             try:
-                result["value"] = detect_display()
+                from .core import sensor_diagnostics
+                result["value"] = {**detect_display(), "sensors": sensor_diagnostics()}
             except Exception as error:
                 result["value"] = {"error": str(error)}
             done.set()

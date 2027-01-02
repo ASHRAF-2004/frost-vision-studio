@@ -14,13 +14,13 @@
 
 Frost Vision Studio is an independent desktop editor and direct USB renderer for the **480 × 480 Invasion Frost Vision AIO screen**. Build a display from local images, animation, video, and hardware overlays without installing or running the original screen application.
 
-**Version 0.2.1 is a prerelease.** Windows x64 and Linux x64 are the current targets. The USB implementation is scoped to controller **`345f:9132` / `VMAXD05`**; other AIO screens, other resolutions, and macOS are future work.
+**Version 0.2.2 is a prerelease.** Windows x64 and Linux x64 are the current targets. The USB implementation is scoped to controller **`345f:9132` / `VMAXD05`**; other AIO screens, other resolutions, and macOS are future work.
 
 ![Frost Vision Studio editor on Windows](assets/screenshot.png)
 
 ## Install
 
-Open [GitHub Releases](https://github.com/ASHRAF-2004/frost-vision-studio/releases) and choose the 0.2.1 prerelease:
+Open [GitHub Releases](https://github.com/ASHRAF-2004/frost-vision-studio/releases) and choose the 0.2.2 prerelease:
 
 | Platform | Package | Start here |
 |---|---|---|
@@ -40,7 +40,10 @@ Read the [installation guide](docs/INSTALLATION.md) for exact steps, source setu
 - Optionally run the saved composition at login and manage that background session from the editor.
 - Use a shared rendering pipeline, capped frame rate, and periodic sensor sampling to control background work.
 
-Unavailable sensors display **`--`**. In particular, Windows CPU temperature is often unavailable through ordinary user-space APIs. The app does not invent a temperature or install a kernel sensor driver to obtain one.
+Windows AMD GPU readings use the existing display driver. CPU temperature uses
+an optional CPU-only sensor companion and the separately installed, signed
+PawnIO driver. See [Windows sensor setup](docs/WINDOWS-SENSORS.md). The app does
+not install that driver automatically. Unavailable or stale sensors display **`--`**.
 
 ## How to use
 

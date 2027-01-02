@@ -1,21 +1,25 @@
-Frost Vision Studio now has a portable Windows/Linux editor and native Windows installer.
+Windows temperature update, tracked in issue #1:
+https://github.com/ASHRAF-2004/frost-vision-studio/issues/1
 
-This 0.2.1 preview also removes unused Qt PDF, virtual keyboard and QML/Quick
-components from the Windows package, while retaining native Linux Wayland support.
+- Read AMD GPU temperature, utilization and fan RPM through the existing Windows
+  display driver. The tested RX 9060 XT returned a valid 39°C reading at 0 RPM.
+- Add a CPU-only LibreHardwareMonitor companion with one-second sampling,
+  bounded output, stale-value handling, explicit cleanup and parent-exit handling.
+- CPU temperature requires a separately installed official signed PawnIO driver
+  and the access it requires, normally administrator access. Frost does not
+  install the driver, broaden its permissions or change Windows protections.
+  Without that setup, CPU temperature remains unavailable. See WINDOWS-SENSORS.md.
+- Include sensor-provider status in connection diagnostics and preserve native
+  Linux hwmon readings.
+- Track fixes through GitHub issues and include new provider tests and notices.
 
-- Windows 11 x64 setup EXE with terms, privacy information, Start menu shortcut and uninstaller.
-- Portable Windows x64 ZIP and Linux x64 tar.gz.
-- Preserved images, animated GIFs, video, draggable metric layers, transforms and login startup.
-- Streaming media, bounded frame storage, capped frame rate, cached metrics and explicit resource cleanup.
-- Direct USB support for the existing 480×480 Frost Vision / VMAXD05 panel (`345f:9132`).
-- No original screen application or proprietary driver bundled; no silent driver replacement.
+Screen readings and cooling control are separate. This release does not change
+radiator fan curves, PWM/DC modes or pump settings. The reported fan noise was
+present before Frost; the saved Gigabyte Voltage-mode profile is an investigation
+lead, not proof of the active hardware configuration.
 
-Windows USB output requires an already compatible bulk interface driver. The development machine's existing libusb0 driver is supported alongside native Windows HID. New Windows installations may need separate USB driver configuration; installing this EXE alone does not install that driver.
-
-This is a preview release. macOS, other panels and other resolutions are not yet qualified. CPU/GPU temperature availability depends on the operating system and sensor provider; unavailable readings show `--`. The app does not control cooling, fans or firmware.
-
-On the development Windows machine, separate two-minute static, GIF and video USB runs averaged 0.06%, 0.30% and 0.47% machine CPU respectively, without a growing memory trend in these short probes. Repeated media/session cleanup also passed. See docs/VERIFICATION.md for scope, measurements and unverified physical-picture acceptance.
-
-Download the `windows-x64-setup.exe` to install on Windows, or extract the portable archive for your platform. Review `docs/INSTALLATION.md` for Linux USB access and runtime requirements. Compare downloads with `SHA256SUMS.txt`.
-
-The Windows executable is not Authenticode signed; the verified publisher dialog will not show a commercial signing identity. Repository source, MIT license, third-party notices, contributing guide and architecture documentation are included in the project.
+This is an unsigned preview for the existing 480×480 Frost Vision / VMAXD05 panel
+(`345f:9132`). Other panels, arbitrary resolutions and macOS remain unqualified.
+The Windows setup EXE, portable Windows ZIP, Linux tar.gz, corresponding
+dependency sources and SHA256SUMS.txt are provided. No original screen
+application or proprietary display driver is bundled.

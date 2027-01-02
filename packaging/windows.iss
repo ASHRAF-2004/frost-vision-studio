@@ -1,5 +1,5 @@
 #define AppName "Frost Vision Studio"
-#define AppVersion "0.2.1"
+#define AppVersion "0.2.2"
 #define AppExe "FrostVisionStudio.exe"
 
 [Setup]
