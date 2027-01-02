@@ -7,3 +7,4 @@
 *.png binary
 # Preserve verbatim upstream notices, including their intentional whitespace.
 licenses/media/** -whitespace
+licenses/sensors/** -whitespace

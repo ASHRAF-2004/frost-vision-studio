@@ -42,7 +42,12 @@ Keep ordinary editing and rendering under your regular user account. An administ
 
 CPU/GPU utilization and temperature depend on the operating system, hardware, and providers exposed to the application. They are independent of the AIO display controller.
 
-Windows does not offer a generally reliable CPU-temperature reading through psutil alone. A machine can therefore render a working screen while showing `--` for temperature. GPU readings can also be unavailable. Frost Vision Studio does not fabricate values or install a kernel sensor driver to fill these gaps.
+Windows AMD GPU readings use the installed ADL2 display-driver interface.
+The optional Windows CPU companion uses LibreHardwareMonitor with a separately
+installed signed PawnIO driver and the access it requires. The app never installs
+that driver automatically. See [Windows sensor setup](WINDOWS-SENSORS.md).
+Missing, unsupported or stale readings remain unavailable; generic ACPI zones
+are not substituted for CPU package temperature.
 
 ## Verification boundaries
 

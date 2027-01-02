@@ -1,0 +1,79 @@
+{
+  "source": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/tree/v0.9.6/LibreHardwareMonitorLib/Resources/PawnIo",
+  "module_archive_url": "https://github.com/namazso/PawnIO.Modules/releases/download/0.2.2/release_0_2_2.zip",
+  "module_archive_sha256": "b9e05e52c07fd76b7f9db3da0f542b710d55511dc995d4f4ca08e9179b4c4032",
+  "records": [
+    {
+      "name": "AMDFamily0F.bin",
+      "lhm_sha256": "1788550c02100ad6bbc91604399ed6e055058ea0f6c0c828c02d9b01a09ad27f",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    },
+    {
+      "name": "AMDFamily10.bin",
+      "lhm_sha256": "79be1396621aa44eb149c5dc6d1bab4519b9cfa49a32af5e022cb9f9ca887658",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    },
+    {
+      "name": "AMDFamily17.bin",
+      "lhm_sha256": "099dc01d6db97ea997fec4a461e191cc64b9d7ce47c9d2153c451c56c2adcf50",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    },
+    {
+      "name": "IntelMSR.bin",
+      "lhm_sha256": "ed41a0d0de082f4668a9caccb9681ebbad97a8ed3452c41918dda1eb454b77a9",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    },
+    {
+      "name": "IsaBridgeEC.bin",
+      "lhm_sha256": "7218c633384bd019cce09e8df91f74996f980765ac44dde0f22b0b5318c20f03",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    },
+    {
+      "name": "LpcACPIEC.bin",
+      "lhm_sha256": "c38fd116e7aff4d1fdb0a494e296be0a6708e5a22fc72f14587442fb7f8f7906",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    },
+    {
+      "name": "LpcCrOSEC.bin",
+      "lhm_sha256": "277ed6ce6b5f647d5dae9b06c83ed39e904974b06f95598d49f4737237974776",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    },
+    {
+      "name": "LpcIO.bin",
+      "lhm_sha256": "3dcf8b2bc80ff642d97c4608511a818642b5bf315ff53df3df393d043e71d101",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    },
+    {
+      "name": "RyzenSMU.bin",
+      "lhm_sha256": "0cf0fe1296c5c38f4bee0f96352b35f14d32ab97cb58fd17600646d98507d8aa",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    },
+    {
+      "name": "SmbusI801.bin",
+      "lhm_sha256": "76b082a144027244fe7bbf3ca0e987e7dfa279aa87e0ccc2a6a918e10e2038e1",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    },
+    {
+      "name": "SmbusNCT6793.bin",
+      "lhm_sha256": "385bd1b229faa44aefe2eb1f938ac629f6d897f1a4931dab5341b18b3bd432c1",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    },
+    {
+      "name": "SmbusPIIX4.bin",
+      "lhm_sha256": "3f8b44c93eb030d59fb68c6fdc6857c61313eab2b6aa0ed64595396d71bf3ea3",
+      "module_release": "0.2.2",
+      "matches_official_module": true
+    }
+  ]
+}

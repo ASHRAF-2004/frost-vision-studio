@@ -30,10 +30,41 @@ this notice. Those licenses govern their respective components.
 | Windows: MinGW-w64 winpthreads 14.0.0.r92.g818fa6510 | Upstream MIT/BSD-style component licenses | https://github.com/mingw-w64/mingw-w64 |
 | Windows: zlib 1.3.2 | zlib license | https://zlib.net/ |
 | PyInstaller bootloader | GPL-2.0 with distribution exception | https://github.com/pyinstaller/pyinstaller |
+| Windows CPU helper: LibreHardwareMonitor 0.9.6 | MPL-2.0; embedded PawnIO.Modules 0.2.2 retain LGPL-2.1 | https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/tree/v0.9.6 and https://github.com/namazso/PawnIO.Modules/tree/0.2.2 |
+| Windows CPU helper dependencies: BlackSharp.Core 1.0.7 / DiskInfoToolkit 1.1.2 / RAMSPDToolkit-NDD 1.4.2 | MPL-2.0 | Exact source commits and notices: [sensor dependency provenance](licenses/sensors/SOURCES.md) |
+| Windows CPU helper dependency: HidSharp 2.6.4 | Apache-2.0 | https://software.seekye.com/hidsharp |
+| Windows CPU helper: System.Memory 4.6.3 / System.Buffers 4.6.1 / System.Numerics.Vectors 4.6.1 / System.Runtime.CompilerServices.Unsafe 6.1.2 | MIT | https://github.com/dotnet/maintenance-packages |
 
 No manufacturer application, firmware or proprietary USB driver is redistributed.
 On Windows, the libusb0 backend can use a compatible driver already installed
 on the machine; it is not included in this distribution.
+
+## Windows sensor companion
+
+The CPU-only companion uses unmodified LibreHardwareMonitor 0.9.6 and the exact
+managed dependency closure from its official .NET Framework release. Storage,
+RAM SPD, GPU, motherboard and controller monitoring are disabled in this
+companion; dependency presence does not enable those features. No LibreHardwareMonitor
+GUI or PawnIO driver installer is copied into the application package.
+
+The library's embedded PawnIO modules byte-match the official **0.2.2** release,
+including all twelve embedded module resources. Its historical resource README
+still mentions 0.1.6; [the recorded hashes](licenses/sensors/pawn-modules-match.json)
+establish the binary correspondence used for this source distribution.
+
+Sensor license texts and exact package/source records are in the source
+repository's `licenses/sensors/` and the binary package's
+`licenses/open-source/sensors/`. The third-party source asset includes
+LibreHardwareMonitor, the matching PawnIO modules, and the three MPL dependency
+source trees. The Frost companion's own source is in
+`native/windows-sensors/SensorReader.cs` under the application's MIT license.
+These separately stored managed libraries can be replaced with compatible builds;
+their original licenses and source rights remain in force.
+
+The optional PawnIO kernel driver is a separate user-installed prerequisite.
+It is not installed by this app, its installer, or its CPU companion. System32
+AMD driver libraries used for GPU telemetry are also system prerequisites and
+are not redistributed with Frost Vision Studio.
 
 ## Media-wheel license scope
 

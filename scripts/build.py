@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 APP = "FrostVisionStudio"
 
 
@@ -98,6 +98,8 @@ def main() -> None:
         raise SystemExit("This release is qualified for x64 only.")
     # Rasterize the vector brand marks in assets/brand.
     subprocess.run([sys.executable, "scripts/make_icons.py"], check=True)
+    if sys.platform == "win32":
+        subprocess.run([sys.executable, "scripts/build_sensors.py"], check=True)
     command = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
                "--onedir", "--name", APP, "--collect-all", "libusb_package",
                "--collect-all", "av", "--hidden-import", "usb.backend.libusb0",
@@ -115,7 +117,8 @@ def main() -> None:
     if sys.platform == "win32":
         command += ["--windowed", "--icon", "assets/icon.ico",
                     "--manifest", "packaging/app.manifest",
-                    "--version-file", "packaging/version-info.txt"]
+                    "--version-file", "packaging/version-info.txt",
+                    "--add-data", "build/sensor-helper:sensor-helper"]
     command.append("aio_screen_manager.py")
     subprocess.run(command, check=True)
     output = ROOT / "dist" / APP

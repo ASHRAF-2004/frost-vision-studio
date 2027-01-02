@@ -1,6 +1,6 @@
 # Installation and use
 
-Version 0.3.0 is initially published as a **prerelease** for Windows 11 x64 and Linux x64. The supported USB profile is `345f:9132`, `VMAXD05`, 480 × 480. Read [HARDWARE.md](HARDWARE.md) before attempting physical output on another panel.
+Version 0.3.1 is initially published as a **prerelease** for Windows 11 x64 and Linux x64. The supported USB profile is `345f:9132`, `VMAXD05`, 480 × 480. Read [HARDWARE.md](HARDWARE.md) before attempting physical output on another panel.
 
 ## Download
 
@@ -8,9 +8,9 @@ Choose the matching asset on [GitHub Releases](https://github.com/ASHRAF-2004/fr
 
 | Asset | Purpose |
 |---|---|
-| `FrostVisionStudio-0.3.0-windows-x64-setup.exe` | Per-user Windows installer |
-| `FrostVisionStudio-0.3.0-windows-x64.zip` | Windows portable application folder |
-| `FrostVisionStudio-0.3.0-linux-x64.tar.gz` | Linux portable application folder |
+| `FrostVisionStudio-0.3.1-windows-x64-setup.exe` | Per-user Windows installer |
+| `FrostVisionStudio-0.3.1-windows-x64.zip` | Windows portable application folder |
+| `FrostVisionStudio-0.3.1-linux-x64.tar.gz` | Linux portable application folder |
 | `SHA256SUMS.txt` | Checksums for the published packages |
 
 These packages include the Python application runtime. You do not need to install Python to use them. Linux still needs compatible system graphics/USB libraries; Windows physical output still needs compatible interface drivers.
@@ -48,7 +48,7 @@ sudo apt install libegl1 libopengl0 libusb-1.0-0 libxcb-cursor0 \
 Extract and launch:
 
 ```bash
-tar -xzf FrostVisionStudio-0.3.0-linux-x64.tar.gz
+tar -xzf FrostVisionStudio-0.3.1-linux-x64.tar.gz
 cd FrostVisionStudio
 ./FrostVisionStudio
 ```
@@ -130,7 +130,13 @@ Stop a source `--render` session with Ctrl+C, or open the editor and use **Stop 
 3. Apply background rotation or flips if desired. Settings save automatically after edits.
 4. Select **Apply / Start display** to connect to the supported physical screen. **Stop display** releases it while keeping the preview available.
 
-Unsupported metrics show `--`. The editor uses a capped rendering loop, so a high-frame-rate source plays with fewer displayed updates rather than requesting an unrestricted USB frame rate. Excessive image dimensions, animation frame counts, video dimensions, or file size can be rejected with a media error.
+Unsupported metrics show `--`. Windows AMD GPU readings use the existing driver;
+CPU temperature requires the optional provider described in
+[Windows sensor setup](WINDOWS-SENSORS.md). The app installer does not install its
+kernel driver automatically. The editor uses a capped rendering loop, so a
+high-frame-rate source plays with fewer displayed updates rather than requesting
+an unrestricted USB frame rate. Excessive image dimensions, animation frame
+counts, video dimensions, or file size can be rejected with a media error.
 
 ## Settings, logs, and startup
 

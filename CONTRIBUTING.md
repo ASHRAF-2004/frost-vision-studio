@@ -1,5 +1,9 @@
 # Contributing to Frost Vision Studio
 
+For a problem fix, open a GitHub issue first or reuse an existing matching issue.
+Link the fix commit or pull request to that issue and record verification results
+and the release version before closing it.
+
 We'd love your help with **Frost Vision Studio**! Open an issue to report a bug or suggest a feature, or send a pull request to improve the code or docs.
 
 The current scope is Windows and Linux support for the 480 × 480 `345f:9132` screen. Keep support for other panels behind explicit capability work and hardware evidence. macOS support is planned for a later release.
